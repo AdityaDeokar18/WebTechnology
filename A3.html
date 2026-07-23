@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLLEGE EVENT</title>
+</head>
+
+<body>
+
+    <script>
+        function cal(e) {
+            e.preventDefault();
+
+            let name = document.getElementById("NAME").value.trim();
+            let ageInput = document.getElementById("AGE").value.trim();
+            const selectedRadio = document.querySelector('input[name="check"]:checked');
+
+            // 1. Validation: Age must not be empty, must be greater than 0, and radio must be selected
+            if (name === "" || ageInput === "" || Number(ageInput) <= 0 || !selectedRadio) {
+                alert("INFORMATION NOT FILLED CORRECTLY !");
+                return; // Stop the function here if there is an error
+            }
+
+            // Convert age string to a real number for math comparisons
+            let age = Number(ageInput);
+            let basePrice = 500;
+            let finalPrice = basePrice;
+
+            // 2. Pricing Logic Rules
+            if (age >= 60) {
+                finalPrice = 0; // Senior Citizen is Free
+            } else if (selectedRadio.value === "yes") {
+                finalPrice = basePrice * 0.50; // Student gets 50% off (₹250)
+            } else if (age < 12) {
+                finalPrice = basePrice * 0.75; // Child gets 25% off (₹375)
+            }
+
+            // 3. Display Result
+            alert("==== Registration Success ====\n" +
+                "YOUR NAME IS: " + name + "\n" +
+                "YOUR AGE IS: " + age + "\n" +
+                "STUDENT STATUS: " + selectedRadio.value.toUpperCase() + "\n" +
+                "YOUR EVENT FEES ARE: ₹" + finalPrice);
+        }
+    </script>
+
+    <h2 style="text-align: center;">COLLEGE EVENT FORM</h2>
+
+    <!-- Wrapped everything in a form tag to keep elements structured -->
+    <form>
+        <div>
+            <label> FULL NAME :</label>
+            <input type="text" id="NAME" name="NAME">
+        </div>
+        <br>
+
+        <div>
+            <label>AGE :</label>
+            <input type="number" id="AGE" name="AGE">
+        </div>
+        <br>
+
+        <label> ARE YOU A STUDENT ?</label>
+        <div>
+            <input type="radio" id="yes" name="check" value="yes">
+            <label for="yes">YES</label><br>
+
+            <input type="radio" id="no" name="check" value="no">
+            <label for="no">NO</label><br>
+        </div>
+        <br>
+
+        <button id="b1" onclick="cal(event)">SUBMIT</button>
+    </form>
+
+</body>
+
+</html>

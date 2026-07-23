@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        /* Rectangular Container Design */
+        
+        .gfg-category-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 24px 16px;
+            /* Increased vertical padding makes it bigger */
+            text-decoration: none;
+            color: #333333;
+            font-weight: 600;
+            font-size: 15px;
+            height: 100%;
+            /* Ensures uniform container heights */
+            transition: all 0.25s ease-in-out;
+        }
+        /* Isolated Icon Circular Wrapper inside the Rectangle */
+        
+        .gfg-icon-wrapper {
+            background-color: #f4fbf6;
+            color: #2f8d46;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 20px;
+            transition: all 0.25s ease-in-out;
+        }
+        /* Clean Hover State */
+        
+        .gfg-category-box:hover {
+            border-color: #2f8d46;
+            box-shadow: 0 4px 12px rgba(47, 141, 70, 0.08);
+            transform: translateY(-2px);
+            color: #2f8d46;
+        }
+        /* Icon Highlight effect on Hover */
+        
+        .gfg-category-box:hover .gfg-icon-wrapper {
+            background-color: #fdfdfd;
+            color: #ffffff;
+        }
+        /* Ensures the image fills the circle perfectly without distortion */
+        
+        .gfg-category-img {
+            width: 60%;
+            /* Adjust this percentage to make the image bigger/smaller inside the circle */
+            height: 60%;
+            object-fit: contain;
+            /* Keeps the original image aspect ratio from stretching */
+        }
+        /* Card Wrapper limits width and builds a card layout */
+        
+        .gfg-testimonial-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 35px;
+            max-width: 650px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 50px;
+            /* Space for the slide indicators below */
+            position: relative;
+        }
+        /* Green Quote Marker */
+        
+        .quote-icon {
+            color: #2f8d46;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        /* Review description formatting */
+        
+        .review-text {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        /* User Profile Row Layout */
+        
+        .user-meta-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        /* Profile Image Circle */
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .user-name {
+            margin: 0;
+            font-weight: 600;
+            font-size: 14px;
+            color: #2d3748;
+        }
+        /* Authentic Green Placement Alert Tag */
+        
+        .company-tag {
+            font-size: 12px;
+            color: #2f8d46;
+            background-color: #f4fbf6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        /* Adjust indicator button positions slightly downward */
+        
+        .testimonial-carousel-wrapper .carousel-indicators {
+            bottom: -10px;
+        }
+    </style>
+    <title>GeeksforGeeks</title>
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand text-success" href="#">GeeksforGeeks</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Courses</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Content
+          </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Live Lecture</a></li>
+                            <li><a class="dropdown-item" href="#">Recorded Session</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Practice Question</a></li>
+                        </ul>
+                    </li>
+                    <!--<li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>-->
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search Content" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <figure class="text-center pt-5">
+        <blockquote class="blockquote">
+
+            <p class="text-success fw-semibold">India's Most Trusted Tech Platform to Learn, Get Certified, and Grow mobile.</p>
+        </blockquote>
+
+        <figcaption class="blockquote-footer text-muted">
+            Call us at <span class="text-dark fw-bold">08069289001</span> <cite title="Source Title"></cite>
+        </figcaption>
+    </figure>
+
+    <!-- 1. Webpage Background Wrapper -->
+    <div class="bg-light min-vh-100 d-flex align-items-center justify-content-center p-3">
+
+        <!-- 2. The Separate Square Container Box -->
+        <div class="bg-white p-5 rounded-3 shadow border" style="max-width: 1200px; width: 100%; aspect-ratio: 3/ 3;">
+
+            <!-- Add your elements here -->
+            <h4 class="text-center">Popular Courses </h4>
+
+            <!-- 2. This new row wrapper puts them side-by-side -->
+            <div class="d-flex flex-row justify-content-center gap-3 flex-wrap">
+
+                <div class="card mt-4" style="width: 18rem;">
+                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\gate 2028.webp" class="card-img-top" alt="..." height="155">
+                    <div class="card-body">
+                        <h5 class="card-title">GATE CSE 2028</h5>
+                        <p class="card-text">This is a dedicated batch for preparation of GATE CSE 2028 Exam organizated by IIT BOMBAY.</p>
+                        <a href="#" class="btn btn-primary">ENROLL NOW</a>
+                    </div>
+                </div>
+
+                <div class="card mt-4" style="width: 18rem;">
+                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\gate da 2028.jpg" class="card-img-top" alt="155">
+                    <div class="card-body">
+                        <h5 class="card-title">GATE DA 2028</h5>
+                        <p class="card-text">This is a dedicated batch for preparation of GATE DA 2028 Exam organizated by IIT BOMBAY.</p>
+                        <a href="#" class="btn btn-primary">ENROLL NOW</a>
+                    </div>
+                </div>
+                <div class="card mt-4" style="width: 18rem;">
+                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\placementimage.webp" class="card-img-top" alt="..." height="155">
+                    <div class="card-body">
+                        <h5 class="card-title">Placement 360</h5>
+                        <p class="card-text">Placement 360 - The Complete Tech Interview Program.</p>
+                        <a href="#" class="btn btn-primary mt-4">ENROLL NOW</a>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div><h4 class="text-center mt-4" >Course Categories </h4> <br>
+
+<button type="button" class="btn btn-outline-primary">placement 360</button>
+<button type="button" class="btn btn-outline-secondary">GATA</button>
+<button type="button" class="btn btn-outline-success">DSA/Placement</button>
+<button type="button" class="btn btn-outline-danger">Development</button>
+  
+</div>-->
+            <div class="container my-5">
+                <h4 class="fw-bold text-center mb-4">Course Categories</h4>
+
+                <!-- 4-Column Grid Layout -->
+                <div class="row g-4 justify-content-center">
+
+                    <!-- Category 1 -->
+                    <div class="col-6 col-md-3">
+                        <a href="#" class="gfg-category-box">
+                            <div class="gfg-icon-wrapper">
+                                <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\placemntbutton.jpg" class="gfg-category-img">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span>Placement 360</span>
+                        </a>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="col-6 col-md-3">
+                        <a href="#" class="gfg-category-box">
+                            <div class="gfg-icon-wrapper">
+                                <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\GATEBUUTON.jpg" class="gfg-category-img">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <span>GATE</span>
+                        </a>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="col-6 col-md-3">
+                        <a href="#" class="gfg-category-box">
+                            <div class="gfg-icon-wrapper">
+                                <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\DSABUTTON.jpg" class="gfg-category-img">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <span>DSA / Placement</span>
+                        </a>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div class="col-6 col-md-3">
+                        <a href="#" class="gfg-category-box">
+                            <div class="gfg-icon-wrapper">
+                                <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\DEVEPOLARBUTTON.jpg" class="gfg-category-img">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span>Development</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="container my-5">
+                <h4 class="fw-bold text-center mb-4">Course Testimonials</h4>
+
+                <div id="carouselExampleDark" class="carousel carousel-dark slide testimonial-carousel-wrapper" data-bs-ride="carousel">
+                    <!-- Indicators at bottom -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+
+                    <!-- Slider Content Blocks -->
+                    <div class="carousel-inner">
+
+                        <!-- Testimonial 1 -->
+                        <div class="carousel-item active" data-bs-interval="6000">
+                            <div class="gfg-testimonial-card mx-auto">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="review-text">"The volume of question practice is unmatched, featuring thousands of topic-wise practice problems and comprehensive full-length mock tests. The step-by-step video solutions provided for challenging problems significantly
+                                    elevated my speed and precision."</p>
+                                <div class="user-meta-info">
+                                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\aditya_user.jpg" alt="User profile" class="user-avatar">
+                                    <div>
+                                        <h6 class="user-name">ADITYA DEOKAR</h6>
+                                        <span class="company-tag">Selected at IIT BOMBAY(CSE)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="carousel-item" data-bs-interval="6000">
+                            <div class="gfg-testimonial-card mx-auto">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="review-text">"Outstanding web development syllabus. Building end-to-end projects gave me the confidence to transition successfully from a non-tech background into engineering."</p>
+                                <div class="user-meta-info">
+                                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\user2.jpg" alt="User profile" class="user-avatar">
+                                    <div>
+                                        <h6 class="user-name">Priya Patel</h6>
+                                        <span class="company-tag">Placed at Amazon</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="carousel-item" data-bs-interval="6000">
+                            <div class="gfg-testimonial-card mx-auto">
+                                <i class="fa-solid fa-quote-left quote-icon"></i>
+                                <p class="review-text">"The placement mock exams and system design modules provided exceptional depth. The structured layout kept me consistently on track for six months."</p>
+                                <div class="user-meta-info">
+                                    <img src="C:\Users\amoli\Documents\COMP_3\WTL\GeeksforGeeks\user3.jpg" alt="User profile" class="user-avatar">
+                                    <div>
+                                        <h6 class="user-name">Amit Verma</h6>
+                                        <span class="company-tag">Placed at Google</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Side Navigation Arrow Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>TO DO LIST</title>
+</head>
+
+<body>
+
+    <h3>ENTER ANY TEXT:</h3>
+    <input type="text" id="test" placeholder="Eg:HELLO">
+    <button onclick="checkData()">ADD</button>
+
+    <script>
+        function checkData() {
+
+            let inputElement = document.getElementById("test");
+
+            let data = inputElement.value.trim();
+
+            if (data === "") {
+                alert("NO DATA IS ENTERED !");
+            } else {
+                alert("DATA ENTERED IS: " + data);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
