@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async/Await API Fetch</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .controls {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+        }
+        
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        #loading {
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            color: #4b5563;
+            margin: 1rem 0;
+        }
+        
+        #error-message {
+            display: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid #fca5a5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border-top: 4px solid #2563eb;
+        }
+        
+        .card h3 {
+            margin: 0 0 0.5rem 0;
+            color: #111827;
+        }
+        
+        .card p {
+            margin: 0.25rem 0;
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+        
+        .card .email {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controls">
+        <h1>User Directory</h1>
+        <button id="fetchBtn">Fetch Profiles</button>
+    </div>
+
+    <!-- Feedback Layers -->
+    <div id="loading">Gathering remote data...</div>
+    <div id="error-message"></div>
+
+    <!-- Target injection container -->
+    <div id="userGrid" class="grid"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

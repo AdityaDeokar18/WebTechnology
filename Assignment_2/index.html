@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic To-Do Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="todo-container">
+        <h1>Task Matrix</h1>
+
+        <!-- Action Control Group -->
+        <form id="todoForm" class="todo-form">
+            <input type="text" id="todoInput" placeholder="Add a new task assignment..." required autocomplete="off">
+            <button type="submit" id="addBtn">Add Task</button>
+        </form>
+
+        <!-- Dynamic List Container -->
+        <ul id="todoList" class="todo-list">
+            <!-- Dynamic list items injected via JavaScript -->
+        </ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

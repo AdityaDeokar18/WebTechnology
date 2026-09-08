@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Online Quiz Program</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div>
+            <h1>College Online Quiz Program</h1>
+            <p>Quiz Management System</p>
+        </div>
+        <div class="header-badge">ADMIN</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Create Quiz Form -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <h2>Create Quiz</h2>
+                    <p>Add quiz details and questions</p>
+                </div>
+            </div>
+
+            <form id="quizForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="quizTitle">Quiz Title</label>
+                        <input type="text" id="quizTitle" placeholder="Enter quiz title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quizSubject">Quiz Subject</label>
+                        <input type="text" id="quizSubject" placeholder="Enter subject">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="questionText">Question Text</label>
+                        <textarea id="questionText" rows="3" placeholder="Enter question"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="questionType">Question Type</label>
+                        <select id="questionType" onchange="toggleOptions()">
+                            <option value="mcq">MCQ</option>
+                            <option value="true_false">True or False</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marks">Marks</label>
+                        <input type="number" id="marks" min="1" placeholder="Enter marks">
+                    </div>
+                </div>
+
+                <div id="mcqOptions" class="options-section">
+                    <h3>Answer Options</h3>
+                    <div class="options-grid">
+                        <div class="form-group">
+                            <label for="optionA">Option A</label>
+                            <input type="text" id="optionA" placeholder="Enter option A">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="optionB">Option B</label>
+                            <input type="text" id="optionB" placeholder="Enter option B">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="optionC">Option C</label>
+                            <input type="text" id="optionC" placeholder="Enter option C">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="optionD">Option D</label>
+                            <input type="text" id="optionD" placeholder="Enter option D">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid bottom-fields">
+                    <div class="form-group">
+                        <label for="correctAnswer">Correct Answer</label>
+                        <select id="correctAnswer">
+                            <option value="">Select correct answer</option>
+                            <option value="A">Option A</option>
+                            <option value="B">Option B</option>
+                            <option value="C">Option C</option>
+                            <option value="D">Option D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn primary" onclick="addQuestion()">
+                        + Add Question
+                    </button>
+                    <button type="button" class="btn secondary" onclick="previewQuiz()">
+                        Preview Quiz
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Question Table -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <h2>Question Table</h2>
+                    <p>Manage questions added to the quiz</p>
+                </div>
+                <span class="question-count" id="questionCount">0 Questions</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Question Type</th>
+                            <th>Marks</th>
+                            <th>Options</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionTableBody">
+                        <tr id="emptyRow">
+                            <td colspan="5" class="empty-state">
+                                No questions added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Quiz Preview Modal -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal preview-modal">
+            <button class="close-btn" onclick="closePreview()">&times;</button>
+            <div class="preview-header">
+                <span class="preview-label">QUIZ PREVIEW</span>
+                <h2 id="previewTitle">Quiz Title</h2>
+                <p id="previewSubject">Subject</p>
+            </div>
+
+            <div id="previewQuestions" class="preview-questions"></div>
+
+            <div class="preview-footer">
+                <strong>Total Questions: <span id="previewCount">0</span></strong>
+                <strong>Total Marks: <span id="previewMarks">0</span></strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal confirmation-modal">
+            <div class="warning-icon">!</div>
+            <h2>Are you sure?</h2>
+            <p>Do you really want to delete this question?</p>
+
+            <div class="confirmation-actions">
+                <button class="btn secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

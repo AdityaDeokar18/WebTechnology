@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Client-Side App</title>
+    <style>
+         :root {
+            --bg: #f4f7f6;
+            --primary: #2563eb;
+            --text: #1f2937;
+        }
+        
+        body {
+            font-family: system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        input,
+        select {
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        th {
+            background: #f3f4f6;
+        }
+        
+        .delete-btn {
+            background: #ef4444;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Inventory Control Board</h1>
+
+        <!-- Input Layer -->
+        <section class="card">
+            <h2>Add New Stock Profile</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="prodName">Item Label</label>
+                    <input type="text" id="prodName" required placeholder="e.g., UltraBook 15">
+                </div>
+                <div class="form-group">
+                    <label for="prodCategory">Category Classification</label>
+                    <select id="prodCategory">
+                        <option value="Electronics">Electronics</option>
+                        <option value="Office">Office Supplies</option>
+                        <option value="Apparel">Apparel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prodPrice">Unit Valuation ($)</label>
+                    <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="0.00">
+                </div>
+                <button type="submit">Commit Inventory Profile</button>
+            </form>
+        </section>
+
+        <!-- Display Layer -->
+        <section class="card">
+            <h2>Current Managed Stock</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Label</th>
+                        <th>Category</th>
+                        <th>Valuation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <!-- Dynamic Rows Injected via TypeScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Transpiled Output Target -->
+    <script type="module" src="./dist/app.js"></script>
+</body>
+
+</html>
