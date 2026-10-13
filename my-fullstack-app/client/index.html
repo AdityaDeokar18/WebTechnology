@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Express + Frontend App</title>
+</head>
+
+<body>
+    <h1>Backend Items List</h1>
+    <ul id="items-list"></ul>
+
+    <script>
+        // Fetch data from the Express backend
+        fetch('http://localhost:5000/api/items')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('items-list');
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item.name;
+                    list.appendChild(li);
+                });
+            })
+            .catch(error => console.error('Error fetching data:', error));
+    </script>
+</body>
+
+</html>
